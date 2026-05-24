@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ff5a00">
+  <title>LINE OF SIGHT</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="kicker">THE KLFRS HORIZON INSTRUMENT</div>
+      <h1>LINE OF<br>SIGHT</h1>
+      <p class="sub">Point the phone at the horizon. Discover where THE K-LINE, Stockwell and Mathew Street are hiding.</p>
+    </section>
+
+    <section class="panel status-panel">
+      <div class="status" id="status">INSTRUMENT COLD</div>
+      <button id="startBtn">ARM LINE OF SIGHT</button>
+      <button id="permissionBtn" class="secondary">REQUEST iPHONE COMPASS PERMISSION</button>
+      <details>
+        <summary>Enter GPS manually</summary>
+        <div class="manual">
+          <label>Latitude <input id="latInput" inputmode="decimal" placeholder="52.4862"></label>
+          <label>Longitude <input id="lonInput" inputmode="decimal" placeholder="-1.8904"></label>
+          <button id="manualBtn">SET POSITION</button>
+        </div>
+      </details>
+    </section>
+
+    <section class="sight">
+      <div class="horizon"></div>
+      <div class="reticle"></div>
+      <div class="sweep"></div>
+
+      <div class="target target-line" id="targetLine">
+        <div class="pin">◆</div>
+        <strong>THE K-LINE</strong>
+        <span id="lineTargetMeta">--</span>
+      </div>
+
+      <div class="target target-stockwell" id="targetStockwell">
+        <div class="pin">●</div>
+        <strong>STOCKWELL</strong>
+        <span id="stockwellMeta">--</span>
+      </div>
+
+      <div class="target target-mathew" id="targetMathew">
+        <div class="pin">●</div>
+        <strong>MATHEW STREET</strong>
+        <span id="mathewMeta">--</span>
+      </div>
+
+      <div class="heading-readout">
+        <span>HEADING</span>
+        <strong id="heading">--°</strong>
+      </div>
+    </section>
+
+    <section class="panel compass-panel">
+      <div class="compass">
+        <div class="dial" id="dial">
+          <div class="north">N</div>
+          <div class="east">E</div>
+          <div class="south">S</div>
+          <div class="west">W</div>
+          <div class="needle"></div>
+        </div>
+      </div>
+      <p id="interpretation">Awaiting position and orientation. The horizon is unverified.</p>
+    </section>
+
+    <section class="grid">
+      <div class="tile">
+        <span>THE K-LINE</span>
+        <strong id="lineDistance">--</strong>
+      </div>
+      <div class="tile">
+        <span>LINE BEARING</span>
+        <strong id="lineBearing">--</strong>
+      </div>
+      <div class="tile">
+        <span>STOCKWELL</span>
+        <strong id="stockwellBearing">--</strong>
+      </div>
+      <div class="tile">
+        <span>MATHEW STREET</span>
+        <strong id="mathewBearing">--</strong>
+      </div>
+    </section>
+
+    <section class="panel fallback">
+      <h2>MANUAL COMPASS MODE</h2>
+      <p>Use this if iPhone motion permissions refuse to behave. Turn the slider until it matches your phone compass heading.</p>
+      <input id="manualHeading" type="range" min="0" max="359" value="0">
+      <div class="manual-heading"><span>Manual heading</span><strong id="manualHeadingLabel">0°</strong></div>
+    </section>
+
+    <footer>
+      Best used outside, on HTTPS via GitHub Pages. Not for navigation, aviation, ritual trespass, leyline litigation or crossing roads while staring at a screen.
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

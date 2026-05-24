@@ -1,0 +1,9 @@
+{
+  "name": "LINE OF SIGHT",
+  "short_name": "LINE SIGHT",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d0806",
+  "theme_color": "#ff5a00",
+  "icons": []
+}
